@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T06:17:56+00:00",
+ "updatedAt": "2026-12-09T07:01:02+00:00",
  "platform": {
   "id": "applemusic",
   "name": "Apple Music (en.applemusic.co.kr)",
@@ -13,6 +13,16 @@
     "tracked": true,
     "total": 91,
     "members": 9,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_cravity_1213_offline",
+    "title": "[12/13 대면 팬사인회] CRAVITY (크래비티) - EP [sonorous] (Wave Ver.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 22,
+    "members": 1,
     "hasSummary": false
    },
    {
