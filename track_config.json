@@ -174,6 +174,17 @@
     "end": "2026-12-13 23:59"
    },
    {
+    "id": "applemusic_cravity_1213_offline",
+    "name": "[12/13 대면 팬사인회] CRAVITY (크래비티) - EP [sonorous] (Wave Ver.)",
+    "end": "2026-12-13 23:59",
+    "products": [
+     {
+      "label": "대면 팬사인회",
+      "pid": 125323
+     }
+    ]
+   },
+   {
     "id": "applemusic_lun8_1219_videocall",
     "name": "[12/19 영상통화] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
     "products": [
