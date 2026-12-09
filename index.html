@@ -155,6 +155,13 @@ async function refresh(){
       if(i>=0) INDEX.platforms[i]=kn.platform; else INDEX.platforms.push(kn.platform); }
     if(kn&&kn.updatedAt) stamps.push(kn.updatedAt);
   }catch(e){}
+  // 合并 beatroad(独立的 beatroad_index.json)
+  try{
+    const br=JSON.parse(await txt('data/beatroad_index.json'));
+    if(br&&br.platform){ const i=INDEX.platforms.findIndex(p=>p.id==='beatroad');
+      if(i>=0) INDEX.platforms[i]=br.platform; else INDEX.platforms.push(br.platform); }
+    if(br&&br.updatedAt) stamps.push(br.updatedAt);
+  }catch(e){}
   // 合并 k4 应募/showcase(goods_index.json,事件并入 ktown4u 平台)
   try{
     const gd=JSON.parse(await txt('data/goods_index.json'));
