@@ -1,0 +1,30 @@
+{
+ "updatedAt": "2026-12-09T05:29:31+00:00",
+ "platform": {
+  "id": "applemusic",
+  "name": "Apple Music (en.applemusic.co.kr)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "applemusic_cravity_1213_videocall",
+    "title": "[12/13 영상통화] CRAVITY (크래비티) - EP [sonorous] (Wave Ver.)",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 91,
+    "members": 9,
+    "hasSummary": false
+   },
+   {
+    "eventNo": "applemusic_lun8_1219_videocall",
+    "title": "[12/19 영상통화] 루네이트 (LUN8) - 4TH MINI ALBUM [Off the Grid]",
+    "platform": "applemusic",
+    "status": "live",
+    "tracked": true,
+    "total": 7,
+    "members": 5,
+    "hasSummary": false
+   }
+  ]
+ }
+}
