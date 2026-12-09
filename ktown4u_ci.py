@@ -52,6 +52,7 @@ RUN_SECONDS = int(os.environ.get("RUN_SECONDS", CFG.get("runSeconds", 1500)))
 COMMIT_EVERY = int(os.environ.get("COMMIT_EVERY", CFG.get("commitEvery", 60)))
 DISCOVER_EVERY = int(os.environ.get("DISCOVER_EVERY", CFG.get("discoverEvery", 300)))
 FANME_EVERY = int(os.environ.get("FANME_EVERY", CFG.get("fanmeEvery", 10)))  # fanme 抓取间隔(秒)
+APPLEMUSIC_EVERY = int(os.environ.get("APPLEMUSIC_EVERY", CFG.get("applemusicEvery", 60)))  # applemusic 抓取间隔(秒,商品页较大默认60)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
 DATADIR = "data"
@@ -580,6 +581,20 @@ def _fanme_thread():
             time.sleep(0.5)
 
 
+def _applemusic_thread():
+    """applemusic 独立线程:每 APPLEMUSIC_EVERY 秒抓一次(商品页 ~600KB 较重,默认60秒)。"""
+    import applemusic_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                applemusic_ci.main()   # 写 track_applemusic_*.csv + applemusic_index.json
+        except Exception as e:
+            print("applemusic 抓取出错:", e)
+        while not _STOP and time.time() - t0 < APPLEMUSIC_EVERY:
+            time.sleep(0.5)
+
+
 def _goods_thread():
     """k4 应募/showcase 独立线程:每 GOODS_EVERY 秒抓一次(商品页209KB较重,默认20s),
     不受 k4 主循环 CACHE_LOADING(~75s/轮)阻塞。"""
@@ -612,6 +627,7 @@ def main():
     ft = threading.Thread(target=_fanme_thread, daemon=True)
     ft.start()
     threading.Thread(target=_goods_thread, daemon=True).start()  # k4 应募/showcase 独立快抓
+    threading.Thread(target=_applemusic_thread, daemon=True).start()  # applemusic 独立抓取
     while time.time() < end and not _STOP:
         _LAST_PROGRESS = time.time()   # 每轮开始打点,告诉看门狗主循环还活着
         ts = datetime.now(BJ).isoformat(timespec="seconds")  # 北京时间记录
