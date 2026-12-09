@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T09:20:56+00:00",
+ "updatedAt": "2026-12-09T09:22:38+00:00",
  "platform": {
   "id": "kpopnara",
   "name": "KPOP NARA (shop.kpopnara.com)",
@@ -12,7 +12,7 @@
     "status": "live",
     "tracked": true,
     "total": 0,
-    "members": 1,
+    "members": 0,
     "hasSummary": false
    }
   ]
