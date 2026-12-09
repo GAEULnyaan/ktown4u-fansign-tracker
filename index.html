@@ -106,6 +106,13 @@ async function refresh(){
       if(i>=0) INDEX.platforms[i]=fm.platform; else INDEX.platforms.push(fm.platform); }
     if(fm&&fm.updatedAt) stamps.push(fm.updatedAt);
   }catch(e){}
+  // 合并 applemusic(独立的 applemusic_index.json)
+  try{
+    const am=JSON.parse(await txt('data/applemusic_index.json'));
+    if(am&&am.platform){ const i=INDEX.platforms.findIndex(p=>p.id==='applemusic');
+      if(i>=0) INDEX.platforms[i]=am.platform; else INDEX.platforms.push(am.platform); }
+    if(am&&am.updatedAt) stamps.push(am.updatedAt);
+  }catch(e){}
   // 合并 k4 应募/showcase(goods_index.json,事件并入 ktown4u 平台)
   try{
     const gd=JSON.parse(await txt('data/goods_index.json'));
