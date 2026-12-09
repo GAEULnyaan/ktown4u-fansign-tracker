@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-09T09:21:01+00:00",
+ "platform": {
+  "id": "weidian",
+  "name": "Weidian (微店)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "weidian_nctdream_hk_fansign",
+    "title": "[見本] NCT DREAM 香港 対面サイン会 募集商品 (微店 shop1211059689)",
+    "platform": "weidian",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   }
+  ]
+ }
+}

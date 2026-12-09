@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-09T09:20:27+00:00",
+ "platform": {
+  "id": "novera",
+  "name": "NOVERA (shop.novera.town)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "novera_junhee_1121_videocall",
+    "title": "[11.21 VIDEO CALL EVENT] 박준희 JUNHEE Mini Album [LOVE METHOD]",
+    "platform": "novera",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 2,
+    "hasSummary": false
+   }
+  ]
+ }
+}

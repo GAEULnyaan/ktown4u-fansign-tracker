@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-09T09:20:56+00:00",
+ "platform": {
+  "id": "kpopnara",
+  "name": "KPOP NARA (shop.kpopnara.com)",
+  "supported": true,
+  "events": [
+   {
+    "eventNo": "kpopnara_aespa_lemonade_la_fansign",
+    "title": "[見本] aespa - The 2nd Album 'LEMONADE' [LA 2026 FANSIGN EVENT]",
+    "platform": "kpopnara",
+    "status": "live",
+    "tracked": true,
+    "total": 0,
+    "members": 1,
+    "hasSummary": false
+   }
+  ]
+ }
+}
