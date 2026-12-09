@@ -113,6 +113,27 @@ async function refresh(){
       if(i>=0) INDEX.platforms[i]=am.platform; else INDEX.platforms.push(am.platform); }
     if(am&&am.updatedAt) stamps.push(am.updatedAt);
   }catch(e){}
+  // 合并 starriver(独立的 starriver_index.json)
+  try{
+    const sr=JSON.parse(await txt('data/starriver_index.json'));
+    if(sr&&sr.platform){ const i=INDEX.platforms.findIndex(p=>p.id==='starriver');
+      if(i>=0) INDEX.platforms[i]=sr.platform; else INDEX.platforms.push(sr.platform); }
+    if(sr&&sr.updatedAt) stamps.push(sr.updatedAt);
+  }catch(e){}
+  // 合并 musicart(独立的 musicart_index.json)
+  try{
+    const ma=JSON.parse(await txt('data/musicart_index.json'));
+    if(ma&&ma.platform){ const i=INDEX.platforms.findIndex(p=>p.id==='musicart');
+      if(i>=0) INDEX.platforms[i]=ma.platform; else INDEX.platforms.push(ma.platform); }
+    if(ma&&ma.updatedAt) stamps.push(ma.updatedAt);
+  }catch(e){}
+  // 合并 yizhiyu(独立的 yizhiyu_index.json)
+  try{
+    const yz=JSON.parse(await txt('data/yizhiyu_index.json'));
+    if(yz&&yz.platform){ const i=INDEX.platforms.findIndex(p=>p.id==='yizhiyu');
+      if(i>=0) INDEX.platforms[i]=yz.platform; else INDEX.platforms.push(yz.platform); }
+    if(yz&&yz.updatedAt) stamps.push(yz.updatedAt);
+  }catch(e){}
   // 合并 k4 应募/showcase(goods_index.json,事件并入 ktown4u 平台)
   try{
     const gd=JSON.parse(await txt('data/goods_index.json'));
