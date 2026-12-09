@@ -59,6 +59,7 @@ YIZHIYU_EVERY = int(os.environ.get("YIZHIYU_EVERY", CFG.get("yizhiyuEvery", 60))
 NOVERA_EVERY = int(os.environ.get("NOVERA_EVERY", CFG.get("noveraEvery", 10)))  # novera 抓取间隔(秒,库存型)
 WEIDIAN_EVERY = int(os.environ.get("WEIDIAN_EVERY", CFG.get("weidianEvery", 10)))  # weidian 抓取间隔(秒,销量型优先)
 KPOPNARA_EVERY = int(os.environ.get("KPOPNARA_EVERY", CFG.get("kpopnaraEvery", 10)))  # kpopnara 抓取间隔(秒,库存型)
+BEATROAD_EVERY = int(os.environ.get("BEATROAD_EVERY", CFG.get("beatroadEvery", 10)))  # beatroad 抓取间隔(秒,库存型)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
 DATADIR = "data"
@@ -685,6 +686,20 @@ def _kpopnara_thread():
             time.sleep(0.5)
 
 
+def _beatroad_thread():
+    """beatroad 独立线程:每 BEATROAD_EVERY 秒抓一次(库存型,默认10秒)。"""
+    import beatroad_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                beatroad_ci.main()   # 写 track_beatroad_*.csv + beatroad_index.json
+        except Exception as e:
+            print("beatroad 抓取出错:", e)
+        while not _STOP and time.time() - t0 < BEATROAD_EVERY:
+            time.sleep(0.5)
+
+
 def _goods_thread():
     """k4 应募/showcase 独立线程:每 GOODS_EVERY 秒抓一次(商品页209KB较重,默认20s),
     不受 k4 主循环 CACHE_LOADING(~75s/轮)阻塞。"""
@@ -724,6 +739,7 @@ def main():
     threading.Thread(target=_novera_thread, daemon=True).start()  # novera 独立抓取
     threading.Thread(target=_weidian_thread, daemon=True).start()  # weidian 独立抓取
     threading.Thread(target=_kpopnara_thread, daemon=True).start()  # kpopnara 独立抓取
+    threading.Thread(target=_beatroad_thread, daemon=True).start()  # beatroad 独立抓取
     while time.time() < end and not _STOP:
         _LAST_PROGRESS = time.time()   # 每轮开始打点,告诉看门狗主循环还活着
         ts = datetime.now(BJ).isoformat(timespec="seconds")  # 北京时间记录
