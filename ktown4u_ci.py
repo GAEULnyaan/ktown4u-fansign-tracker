@@ -53,6 +53,9 @@ COMMIT_EVERY = int(os.environ.get("COMMIT_EVERY", CFG.get("commitEvery", 60)))
 DISCOVER_EVERY = int(os.environ.get("DISCOVER_EVERY", CFG.get("discoverEvery", 300)))
 FANME_EVERY = int(os.environ.get("FANME_EVERY", CFG.get("fanmeEvery", 10)))  # fanme 抓取间隔(秒)
 APPLEMUSIC_EVERY = int(os.environ.get("APPLEMUSIC_EVERY", CFG.get("applemusicEvery", 60)))  # applemusic 抓取间隔(秒,商品页较大默认60)
+STARRIVER_EVERY = int(os.environ.get("STARRIVER_EVERY", CFG.get("starriverEvery", 60)))  # starriver 抓取间隔(秒)
+MUSICART_EVERY = int(os.environ.get("MUSICART_EVERY", CFG.get("musicartEvery", 60)))  # musicart 抓取间隔(秒)
+YIZHIYU_EVERY = int(os.environ.get("YIZHIYU_EVERY", CFG.get("yizhiyuEvery", 60)))  # yizhiyu 抓取间隔(秒)
 GOODS_EVERY = int(os.environ.get("GOODS_EVERY", CFG.get("goodsEvery", 20)))   # k4应募/showcase 抓取间隔(秒)
 NOCOMMIT = os.environ.get("NOCOMMIT") == "1"
 DATADIR = "data"
@@ -595,6 +598,48 @@ def _applemusic_thread():
             time.sleep(0.5)
 
 
+def _starriver_thread():
+    """starriver 独立线程:每 STARRIVER_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import starriver_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                starriver_ci.main()   # 写 track_starriver_*.csv + starriver_index.json
+        except Exception as e:
+            print("starriver 抓取出错:", e)
+        while not _STOP and time.time() - t0 < STARRIVER_EVERY:
+            time.sleep(0.5)
+
+
+def _musicart_thread():
+    """musicart 独立线程:每 MUSICART_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import musicart_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                musicart_ci.main()   # 写 track_musicart_*.csv + musicart_index.json
+        except Exception as e:
+            print("musicart 抓取出错:", e)
+        while not _STOP and time.time() - t0 < MUSICART_EVERY:
+            time.sleep(0.5)
+
+
+def _yizhiyu_thread():
+    """yizhiyu 独立线程:每 YIZHIYU_EVERY 秒抓一次(库存型,默认60秒)。"""
+    import yizhiyu_ci
+    while not _STOP:
+        t0 = time.time()
+        try:
+            with _IO_LOCK:    # 与 commit_push 互斥
+                yizhiyu_ci.main()   # 写 track_yizhiyu_*.csv + yizhiyu_index.json
+        except Exception as e:
+            print("yizhiyu 抓取出错:", e)
+        while not _STOP and time.time() - t0 < YIZHIYU_EVERY:
+            time.sleep(0.5)
+
+
 def _goods_thread():
     """k4 应募/showcase 独立线程:每 GOODS_EVERY 秒抓一次(商品页209KB较重,默认20s),
     不受 k4 主循环 CACHE_LOADING(~75s/轮)阻塞。"""
@@ -628,6 +673,9 @@ def main():
     ft.start()
     threading.Thread(target=_goods_thread, daemon=True).start()  # k4 应募/showcase 独立快抓
     threading.Thread(target=_applemusic_thread, daemon=True).start()  # applemusic 独立抓取
+    threading.Thread(target=_starriver_thread, daemon=True).start()  # starriver 独立抓取
+    threading.Thread(target=_musicart_thread, daemon=True).start()  # musicart 独立抓取
+    threading.Thread(target=_yizhiyu_thread, daemon=True).start()  # yizhiyu 独立抓取
     while time.time() < end and not _STOP:
         _LAST_PROGRESS = time.time()   # 每轮开始打点,告诉看门狗主循环还活着
         ts = datetime.now(BJ).isoformat(timespec="seconds")  # 北京时间记录
