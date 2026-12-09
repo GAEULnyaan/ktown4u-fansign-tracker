@@ -119,7 +119,7 @@
    }
   ]
  },
- "applemusicEvery": 60,
+ "applemusicEvery": 10,
  "applemusic": {
   "_note": "Apple Music 글로벌스토어(en.applemusic.co.kr) 상품 페이지 내장 JSON의 sell_count(누적 판매수)를 추적. 멤버별 상품=멤버별 pid. pid는 en 사이트에서 앨범명으로 검색하면 멤버별 상품이 나옴. countField는 sell_count / makeshop_sell_count 중 선택(기본 sell_count). autoDiscover=true면 카테고리 페이지를 스캔해 팬사인 상품을 자동 발견하지만, 영상통화 멤버 상품은 카테고리에 일부만 노출되므로 중요한 회차는 수동 등록 권장.",
   "countField": "sell_count",
@@ -202,9 +202,9 @@
    }
   ]
  },
- "starriverEvery": 60,
- "musicartEvery": 60,
- "yizhiyuEvery": 60,
+ "starriverEvery": 10,
+ "musicartEvery": 10,
+ "yizhiyuEvery": 10,
  "starriver": {
   "_note": "StarRiver(星河集美)库存型:签售商品(goodsType=20)销量被官方隐藏(isShowSalesNum=false),只能用 SKU 库存推定。sales = cap(见过的最大库存) − 当前库存,按 SKU=成员拆分(同活动多地址版本按成员名合并)。全部 SKU 库存一致时疑似共享池,自动回退为整商品一行。手动登记 goodsId 为主(活动详情页 URL 或 H5 商品 id),autoDiscover=true 时扫活动列表自动发现。",
   "autoDiscover": false,
