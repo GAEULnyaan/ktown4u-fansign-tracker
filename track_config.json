@@ -201,5 +201,61 @@
     "end": "2026-12-19 23:59"
    }
   ]
+ },
+ "starriverEvery": 60,
+ "musicartEvery": 60,
+ "yizhiyuEvery": 60,
+ "starriver": {
+  "_note": "StarRiver(星河集美)库存型:签售商品(goodsType=20)销量被官方隐藏(isShowSalesNum=false),只能用 SKU 库存推定。sales = cap(见过的最大库存) − 当前库存,按 SKU=成员拆分(同活动多地址版本按成员名合并)。全部 SKU 库存一致时疑似共享池,自动回退为整商品一行。手动登记 goodsId 为主(活动详情页 URL 或 H5 商品 id),autoDiscover=true 时扫活动列表自动发现。",
+  "autoDiscover": false,
+  "discoverPages": 3,
+  "events": [
+   {
+    "id": "starriver_modyssey_shanghai3_groupd",
+    "name": "(Group D) MODYSSEY - Mini Series 1 [2.Multitude: How We Bloom] Shanghai Off-Line Signature Meeting 3.0",
+    "products": [
+     {
+      "goodsId": "730727855285374977",
+      "label": "団体 (Korea Address)"
+     },
+     {
+      "goodsId": "730727454171500545",
+      "label": "団体 (Mainland Address)"
+     }
+    ],
+    "end": "2026-12-10 23:59"
+   }
+  ]
+ },
+ "musicart": {
+  "_note": "MusicArt(Makeshop)库存型:商品页 JS 的 sto_real_stock を追跡。sto_unlimit='Y'(无限库存)の商品は自動でスキップされ追跡対象にならない。商品级库存のみ(选项级非公开)なので label は団体/バージョン名。签售应募は通常『期间内购买普通专辑商品』形式なので、追う商品はその专辑商品本身。branduid は商品ページ URL の数字。",
+  "events": [
+   {
+    "id": "musicart_sample_straykids_thisnthat",
+    "name": "[動作確認用サンプル] Stray Kids - THIS & THAT (通常商品)",
+    "products": [
+     {
+      "branduid": 3531441,
+      "label": "Stray Kids 団体"
+     }
+    ]
+   }
+  ]
+ },
+ "yizhiyu": {
+  "_note": "Yizhiyu(一直娱 withfans)库存型:公式 Web 端と同じ署名方式の商品详情 API で surplus_no(剩余库存)を取得。sale_no はマスクされ销量は取れないため sales = cap − surplus_no の推定。商品=购买单位なので、成员別は成员ごとの商品(securityProductId)を分けて登记する。既存の个别在库监控(别 cron)とは独立。",
+  "events": [
+   {
+    "id": "yizhiyu_tws_tous_foshan2_offline",
+    "name": "TWS [TO US] 佛山 2nd 対面サイン会",
+    "products": [
+     {
+      "productId": "E5D1139D19725A39",
+      "label": "TWS 団体"
+     }
+    ],
+    "end": "2026-12-16 23:59"
+   }
+  ]
  }
 }
