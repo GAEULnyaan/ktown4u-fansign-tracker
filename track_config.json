@@ -8,7 +8,9 @@
  "ktown4u": {
   "shopNo": 164,
   "autoTrackOpenFansign": true,
-  "extraEvents": [],
+  "extraEvents": [
+   44703176
+  ],
   "goods": [
    {
     "goodsNo": 172409,
