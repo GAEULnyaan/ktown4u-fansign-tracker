@@ -80,7 +80,7 @@ except Exception:
 _STOP = False
 _IO_LOCK = threading.Lock()  # 串行化 fanme 线程写文件 vs commit_push 的 git 重写工作区
 _LAST_PROGRESS = time.time()  # 主循环上次推进时间(看门狗用)
-WATCHDOG_SEC = 300            # 主循环超过这么久没进展 -> 判定卡死,强制接力+退出
+WATCHDOG_SEC = 900            # 主循环超过这么久没进展 -> 判定卡死,强制接力+退出(2026-12-10: 300->900,慢API时误杀防止)
 
 
 _FLUSH_T = None   # 收到取消信号后的存档线程
@@ -121,7 +121,11 @@ def _gql(op, query, variables, retries=25):
         "Content-Type": "application/json", "Origin": "https://www.ktown4u.com",
         "Referer": "https://www.ktown4u.com/", "User-Agent": "Mozilla/5.0"})
     d = {}
+    _t0 = time.time()
     for _ in range(retries):
+        if time.time() - _t0 > 90:   # 2026-12-10: 整体预算90秒,API无响应时快速失败,别拖死主循环
+            print("gql 预算超时,返回已有结果")
+            break
         with urllib.request.urlopen(req, timeout=20, context=_CTX) as r:
             d = json.loads(r.read())
         if any(e.get("extensions", {}).get("code") == "CACHE_LOADING" for e in (d.get("errors") or [])):
