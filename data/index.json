@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T08:42:25+00:00",
+ "updatedAt": "2026-12-14T13:50:46+00:00",
  "platforms": [
   {
    "id": "ktown4u",
@@ -12,8 +12,21 @@
      "status": "live",
      "tracked": true,
      "hasSummary": false,
-     "total": 6903,
+     "total": 6970,
      "members": 7
+    },
+    {
+     "eventNo": "44703668",
+     "title": "ONEWE",
+     "description": "On / Off-line Sign Event",
+     "start": "2026-12-14 12:00:00.0",
+     "end": "2026-12-21 00:00:00.0",
+     "autofound": true,
+     "status": "live",
+     "tracked": true,
+     "hasSummary": false,
+     "total": 743,
+     "members": 11
     },
     {
      "eventNo": "44469917",
@@ -768,17 +781,6 @@
      "hasSummary": true,
      "total": 6087,
      "members": 17
-    },
-    {
-     "eventNo": "44703668",
-     "title": "ONEWE",
-     "description": "On / Off-line Sign Event",
-     "start": "2026-12-14 12:00:00.0",
-     "end": "2026-12-21 00:00:00.0",
-     "autofound": true,
-     "status": "upcoming",
-     "tracked": false,
-     "hasSummary": false
     }
    ]
   },
